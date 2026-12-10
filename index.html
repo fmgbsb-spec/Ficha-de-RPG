@@ -217,7 +217,7 @@ p { margin: 0 0 8px; }
 
 /* Faixa do topo: papel branco com régua marsala embaixo; os números em caixas de traço, como na ficha; a CA em escudo */
 #faixa {
-  position: sticky; top: 0; z-index: 5;
+  position: sticky; top: 0; z-index: 5; max-width: 640px; margin: 0 auto;   /* UX p3 (0.22.3): na tela larga, na largura da coluna #tela */
   background: var(--cartao); color: var(--tinta); border-bottom: 2px solid var(--destaque);
   padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
 }
@@ -251,6 +251,8 @@ body.edicao.com-rodape #aviso { bottom: calc(79px + env(safe-area-inset-bottom))
 .faixa-numeros b { font-size: 18px; font-variant-numeric: tabular-nums; }
 .faixa-numeros small { font-size: 10px; }
 .faixa-numeros .barra-pv { color: var(--destaque); }
+/* F7, F9 (etapa 5 da auditoria de UX): o que o toque abre, em letra pequena marsala sob o número */
+.faixa-numeros small.sinal { margin-top: 2px; font-size: 11px; color: var(--destaque); white-space: nowrap; }
 
 /* Conteúdo */
 #tela {
@@ -282,7 +284,8 @@ body.edicao.com-rodape #aviso { bottom: calc(79px + env(safe-area-inset-bottom))
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px;   /* toque de 44 px (DESIGN.md 5; G3d) */
   border-radius: var(--raio); border: 1px solid var(--borda); background: var(--cartao); font-size: calc(14px * var(--texto));
 }
-.ficha[aria-pressed=true] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+/* F10 (etapa 5 da auditoria de UX): seleção em fundo claro com traço e texto marsala; o marsala cheio fica só na ação */
+.ficha[aria-pressed=true] { background: var(--marca); border-color: var(--destaque); color: var(--destaque); font-weight: 600; }
 .ficha:disabled { opacity: .45; }
 
 /* Salvaguardas */
@@ -361,6 +364,9 @@ section[id^="bloco-"], #escolha-magias { scroll-margin-top: 140px; }
 .item .par { display: flex; flex-direction: column; align-items: center; min-width: 48px; }
 .item .par small { font-size: calc(11px * var(--texto)); color: var(--suave); }
 .item .par b { font-size: calc(22px * var(--texto)); font-variant-numeric: tabular-nums; }
+/* F11: linha de ataque com as colunas Ataque e Dano (o dano pode ser longo: letra menor, sem quebrar) */
+.item.atq .par { min-width: 44px; }
+.item.atq .par b { font-size: calc(17px * var(--texto)); white-space: nowrap; }
 .circulo + .lista { border-top: 1px solid var(--linha); }
 /* Linha de lista com botões ao lado (arma: equipar e remover) */
 .lista > li.com-botoes { display: flex; align-items: center; gap: 6px; }
@@ -369,7 +375,7 @@ section[id^="bloco-"], #escolha-magias { scroll-margin-top: 140px; }
   flex: none; min-width: 44px; min-height: 44px; padding: 6px 10px; border-radius: var(--raio);
   border: 1px solid var(--linha); background: var(--fundo); font-size: calc(13px * var(--texto)); font-weight: 600;
 }
-.mini[aria-pressed=true] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.mini[aria-pressed=true] { background: var(--marca); border-color: var(--destaque); color: var(--destaque); font-weight: 600; }
 .mini:disabled, .botao:disabled { opacity: .45; }
 /* Lista longa recolhida (características, Maestria em Arma, manobras): abre ao tocar no título */
 .recolhido { border-top: 1px solid var(--linha); margin-top: 12px; }
@@ -394,6 +400,9 @@ section[id^="bloco-"], #escolha-magias { scroll-margin-top: 140px; }
 }
 .botao.principal { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
 .botao.perigo { color: var(--destaque); }
+/* F12: as duas saídas da ficha nova, lado a lado e do mesmo tamanho (o texto quebra em duas linhas no celular) */
+.botoes.lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; }
+.botoes.lado-a-lado .botao { min-height: 64px; text-align: center; }
 /* O seletor de arquivo fica sobre o botão, invisível: display:none falha em alguns celulares. */
 .botao input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 
@@ -416,7 +425,8 @@ section[id^="bloco-"], #escolha-magias { scroll-margin-top: 140px; }
 .espacos { display: flex; gap: 2px; }
 .espaco { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: inline-flex; align-items: center; justify-content: center; }
 .espaco i { width: 24px; height: 24px; border-radius: var(--raio); border: 2px solid var(--destaque); background: var(--destaque); }
-.espaco.gasto i { background: none; border-color: var(--suave); opacity: .6; }
+/* F8 (etapa 5 da auditoria de UX): o gasto vazio e riscado (traço na diagonal), para não parecer livre */
+.espaco.gasto i { border-color: var(--suave); opacity: .6; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--suave) calc(50% - 1px), var(--suave) calc(50% + 1px), transparent calc(50% + 1px)); }
 
 /* Tabelas */
 .tabela { width: 100%; border-collapse: collapse; font-size: calc(14px * var(--texto)); }
@@ -432,7 +442,7 @@ section[id^="bloco-"], #escolha-magias { scroll-margin-top: 140px; }
 /* Aba Monstros: as duas visões, caixas de número, ficha da criatura e formulário "Criar monstro" */
 .vistas { margin-bottom: 12px; }
 .vistas .botao { flex: 1; min-width: 0; }
-.vistas .botao[aria-pressed=true] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.vistas .botao[aria-pressed=true] { background: var(--marca); border-color: var(--destaque); color: var(--destaque); font-weight: 600; }
 .numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
 .numeros.dois { grid-template-columns: 1fr 1fr; }
 .numeros.tres { grid-template-columns: repeat(3, 1fr); }
@@ -501,13 +511,13 @@ section[id^="bloco-"], #escolha-magias { scroll-margin-top: 140px; }
 #todas-as-fichas h2 .estado { margin-left: 4px; }
 /* Favoritos (RV2-20): a estrela marca e desmarca; nas listas, a marca depois do nome */
 .favorito { flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--fundo); color: var(--suave); font-size: calc(22px * var(--texto)); line-height: 1; }
-.favorito[aria-pressed=true] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.favorito[aria-pressed=true] { background: var(--marca); border-color: var(--destaque); color: var(--destaque); font-weight: 600; }
 #gaveta > .favorito { float: right; margin: 0 0 6px 10px; }
 .fav { color: var(--destaque); font-weight: 400; }
 
 /* Barra de abas */
 #abas {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; max-width: 640px; margin: 0 auto;   /* UX p3 (0.22.3): na largura da coluna #tela */
   display: flex; background: var(--cartao); border-top: 1px solid var(--linha);
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -755,6 +765,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
 
 /* Aba Lan (H3, REGRAS 32): código grande, em maiúsculas (sem espaçar letras, P4); título com a situação ao lado; a vez marcada na margem */
 .lan-codigo { font-size: calc(20px * var(--texto)); font-weight: 700; text-transform: uppercase; }
+#lan-dica { display: block; margin-top: 4px; }
 #lan > .linha { align-items: baseline; }
 #lan > .linha h2 { flex: 1; }
 #lan > .linha .nota { text-align: right; }
@@ -792,7 +803,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
 // A versão é gravada pelo build.ps1, a partir de VERSAO.txt.
 (function (F) {
   'use strict';
-  F.versao = '0.22.0';
+  F.versao = '0.22.3';
 })(window.Ficha = window.Ficha || {});
 </script>
 <script>
@@ -11703,6 +11714,8 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
       dano: Math.max(0, 1 + mods.for),
       danoTexto: R.fmtDano(dadoDesarmado, modDesarmado, tipoDesarmado),
       danoCurto: R.fmtDano(dadoDesarmado, modDesarmado, ''),
+      // coluna Dano da aba Ações (UX p3, 0.22.3): sem dado, o resultado ("0"), não a conta "1 − 1 = 0"; a conta fica no detalhe
+      danoColuna: dadoDesarmado === 1 ? String(Math.max(0, 1 + modDesarmado)) : R.fmtDano(dadoDesarmado, modDesarmado, ''),
       comDado: dadoDesarmado !== 1,
       cd: 8 + (monge ? Math.max(mods.for, mods.des) : mods.for) + bp,
       atributo: atrDesarmado, atributoCd: monge && mods.des > mods.for ? 'des' : 'for',
@@ -15088,10 +15101,12 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     return '<p class="nota">Entre com o código que o mestre mostra no App do Mestre. PV, temporários, condições, Exaustão e ' +
       'Salvaguardas contra a Morte passam a valer na ficha e na mesa. Sem internet, a ficha segue sozinha.</p>' +
       '<label class="campo"><span>Código da mesa</span><input type="text" id="lan-codigo" class="lan-codigo" maxlength="9" ' +
-      'autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KPQR" value="' + esc(x.digitado || '') + '"></label>' +
+      // F13 (etapa 5 da auditoria de UX): campo vazio, com o formato escrito embaixo (o "KPQR" de exemplo parecia código)
+      'autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="lan-dica" value="' + esc(x.digitado || '') + '">' +
+      '<small class="nota" id="lan-dica">4 letras, como KPQR</small></label>' +
       (x.pronto ? '<p id="lan-com">Entra com ' + esc(x.nomeAberto) + ' (a ficha aberta).</p>' :
         '<p class="alerta" id="lan-falta">Crie o personagem (nome e classe) antes de entrar na mesa.</p>') +
-      '<div class="botoes"><button type="button" class="botao" id="lan-entrar" data-acao="lan-entrar"' + (x.pronto ? '' : ' disabled') + '>' +
+      '<div class="botoes"><button type="button" class="botao principal" id="lan-entrar" data-acao="lan-entrar"' + (x.pronto ? '' : ' disabled') + '>' +
       (tentar ? 'Tentar de novo' : 'Entrar na mesa') + '</button></div>' +
       '<p class="nota" id="lan-iphone">No iPhone, digite o código no app da tela inicial: o QR abre o Safari, que não tem as suas fichas.</p>';
   }
@@ -15140,7 +15155,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     { id: 'magias', nome: 'Magias' },
     { id: 'monstros', nome: 'Monstros' },
     { id: 'ficha', nome: 'Ficha' },
-    { id: 'lan', nome: 'Lan' }   // H3 (0.21.0): mesa conectada com o App do Mestre (REGRAS 32)
+    { id: 'lan', nome: 'Mesa' }   // H3 (0.21.0): mesa conectada com o App do Mestre (REGRAS 32); aba "Mesa" desde a 0.22.2 (etapa 5 da auditoria de UX, D2)
   ];
   var METODOS = [
     { id: 'padrao', nome: 'Conjunto Padrão (15, 14, 13, 12, 10, 8)' },
@@ -15389,9 +15404,13 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
       multi ? d.classes.map(function (c) { return c.subclasse ? c.subclasse.nome : ''; }).filter(String).join(' / ') : d.subclasse ? d.subclasse.nome : '',
       d.especie ? d.especie.nome : ''].filter(String).join(' · ');
     var pv = d.pv.definido ? d.pv.atuais + '/' + d.pv.max : '—';
-    var numero = function (id, rotulo, valor, extra) {
-      return '<button type="button" data-acao="item" data-id="' + id + '" aria-label="' + esc(rotulo + ' ' + valor) + ': tocar para ver a conta"><span>' + rotulo + '</span><b>' + esc(valor) + '</b>' + (extra || '') + '</button>';
+    // etapa 5 da auditoria de UX (F7, F9; OK do Francisco em 2026-12-09): o PV diz que abre o dano e a cura; a CA, que
+    // guarda as salvaguardas e as perícias (a gaveta da CA já as tinha)
+    var numero = function (id, rotulo, valor, extra, toque) {
+      return '<button type="button" data-acao="item" data-id="' + id + '" aria-label="' + esc(rotulo + ' ' + valor) + ': ' + (toque || 'tocar para ver a conta') + '"><span>' + rotulo + '</span><b>' + esc(valor) + '</b>' + (extra || '') + '</button>';
     };
+    var sinalPv = d.pv.definido ? '<small class="sinal" id="sinal-pv">± dano e cura</small>' : '';
+    var sinalCa = '<small class="sinal" id="sinal-testes">Testes ›</small>';
     // na Forma de Lobisomem (REGRAS 19.6, K2-9), a faixa mostra os PV e a CA da forma, com os PV normais embaixo
     var lb = d.formaDeLobisomem && d.formaDeLobisomem.ativa ? d.formaDeLobisomem : null;
     // forma assumida (REGRAS 33, texto T6): a linha diz a forma e a CA é a da forma; os PV seguem os seus
@@ -15404,12 +15423,13 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     var naEdicao = rota.aba === 'personagem';
     el('faixa').innerHTML = '<div class="faixa-topo"><div class="faixa-nome" id="faixa-nome">' + esc(p.nome) + '</div>' +
       '<button type="button" id="engrenagem" data-acao="aba" data-id="personagem" aria-label="Editar personagem"' + (naEdicao ? ' aria-current="page"' : '') + '>' + ENGRENAGEM + '</button></div>' +
-      '<div class="faixa-linha">' + esc(sub + (lb ? ' · na forma de lobisomem' : nf ? ' · na forma de ' + nf.nome : '')) + '</div><div class="faixa-numeros">' +
-      (lb ? numero('pv', 'PV forma', lb.pv.atuais + '/' + lb.pv.max, '<small>normal ' + pv + '</small>' + barra) :
-        numero('pv', 'PV', pv, (embaixo ? '<small>' + embaixo + '</small>' : '') + barra)) +
-      numero('ca', lb || nf ? 'CA forma' : 'CA', String(d.ca.emUso)) +
+      '<div class="faixa-linha">' + esc(sub + (lb ? ' · na forma de lobisomem' : nf ? ' · na forma de ' + nf.nome : '')) + '</div>' +
+      (semNumerosNaFaixa(d) ? '' : '<div class="faixa-numeros">' +
+      (lb ? numero('pv', 'PV forma', lb.pv.atuais + '/' + lb.pv.max, '<small>normal ' + pv + '</small>' + barra + sinalPv, 'dano, cura e a conta') :
+        numero('pv', 'PV', pv, (embaixo ? '<small>' + embaixo + '</small>' : '') + barra + sinalPv, d.pv.definido ? 'dano, cura e a conta' : '')) +
+      numero('ca', lb || nf ? 'CA forma' : 'CA', String(d.ca.emUso), sinalCa, 'a conta, as salvaguardas e as perícias') +
       numero('bp', 'Proficiência', R.fmtMod(d.bp)) +
-      numero('iniciativa', 'Iniciativa', R.fmtMod(d.iniciativa)) + '</div>';
+      numero('iniciativa', 'Iniciativa', R.fmtMod(d.iniciativa)) + '</div>');
   }
 
   // travadas: com o formulário guiado aberto, as abas mostram só o cartão que leva a ele (30.1, 0a)
@@ -16562,14 +16582,31 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
       return '<div class="guia-numeros" id="guia-numeros">' + caixa('PV', d.pv.definido ? d.pv.max : null) + caixa('CA', d.ca.total) +
         caixa('Ataque', R.fmtMod(at ? at.ataque : ad.ataque), at ? at.nome + (at.danoCurto ? ', ' + at.danoCurto : '') : nomeDesarmado(ad) + (ad.danoCurto ? ', ' + ad.danoCurto : '')) +
         (cds.length ? caixa('CD de magia', cds[0].cd, cds.length > 1 ? cds[0].nome : '') : '') + '</div>' +
-        '<p class="nota">As abas Ações, Magias, Monstros, Ficha e Lan abrem com o personagem montado. Qualquer resposta muda depois na tela Personagem, pela engrenagem no alto à direita.</p>';
+        '<p class="nota">As abas Ações, Magias, Monstros, Ficha e Mesa abrem com o personagem montado. Qualquer resposta muda depois na tela Personagem, pela engrenagem no alto à direita.</p>';
     }
   };
   var BLOCO_DE_HOJE = { classe: blocoClasse, origem: blocoOrigem, atributos: blocoAtributos, talentos: blocoTalentos, pericias: blocoPericias,
     magias: cartaoEscolhaMagias, equipamento: blocoEquipamento, detalhes: blocoDetalhes };
 
   function guiaNaListaDaClasse() { return !!(guiaTela && guiaTela.outra); }
+  // F12 (etapa 5 da auditoria de UX, OK do Francisco em 2026-12-09): a ficha nova, ainda sem nome, abre com as duas
+  // saídas lado a lado; "Criar personagem" leva à pergunta do nome (que segue com o "Carregar", para quem mudar de ideia).
+  // A escolha vale enquanto o app está aberto (entradaFeita, por personagem)
+  var entradaFeita = {};
+  function naEntrada(p, d, gt) {
+    return !!gt && d.guia.modo === 'criacao' && gt.i === 0 && gt.passo.tipo === 'nome' && prende(gt.passo) && !entradaFeita[p.id];
+  }
+  function telaEntrada() {
+    return '<section class="cartao" id="guia-entrada"><div class="botoes lado-a-lado"><button type="button" class="botao principal" id="guia-criar" data-acao="guia-criar">Criar personagem</button>' +
+      '<label class="botao" id="guia-carregar">Carregar personagem já criado<input type="file" data-campo="arquivo"></label></div></section>';
+  }
+  // F12: na criação, os números da faixa só aparecem a partir de Atributos (antes, PV e CA não têm de onde sair)
+  function semNumerosNaFaixa(d) {
+    var gt = guiaDesenhado;
+    return !!gt && d.guia.modo === 'criacao' && (gt.passo.grupo === 'classe' || gt.passo.grupo === 'origem');
+  }
   function telaGuia(p, d, gt) {
+    if (naEntrada(p, d, gt)) return telaEntrada() + '<p class="nota guia-versao">Ficha D&amp;D, versão <span>' + esc(F.versao) + '</span></p>' + diagnostico();
     var x = gt.passo, propria = PERGUNTAS[x.tipo], h = barraDoGuia(gt);
     // ficha antiga (6a): a primeira pergunta diz que as respostas já vêm marcadas
     var revisao = d.guia.modo === 'revisar' && gt.i === 0 ? '<p class="nota" id="guia-revisao">Esta ficha veio de uma versão anterior do app. As respostas já estão marcadas: confira cada uma e siga até o fim.</p>' : '';
@@ -16728,11 +16765,18 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
   // ---------- aba Ações ----------
   // Linha de ataque: o dano em destaque, à direita; o bônus de ataque e o alcance na linha de baixo. O tipo de dano
   // aparece ao tocar (pedido do Francisco, 2026-10-09).
+  // F11 (etapa 5 da auditoria de UX, OK do Francisco em 2026-12-09): o bônus de ataque saiu da linha cinza para a coluna
+  // "Ataque", ao lado da coluna "Dano", como a CD e o ataque no cartão Conjuração
   function resumoAtaque(a) {
     var m = a.maestriaAtiva ? C.maestria(a.maestria) : null;
-    return 'Ataque ' + R.fmtMod(a.ataque) + (a.danoDuasMaosCurto ? ' · duas mãos ' + a.danoDuasMaosCurto : '') + (a.alcance ? ' · ' + (a.arremesso ? 'arremesso ' : 'alcance ') + a.alcance : '') +
-      (a.ataquesPorAcao ? ' · ' + a.ataquesPorAcao + ' ataques por ação' : '') +
-      (a.critico ? ' · crítico com ' + a.critico : '') + (m ? ' · maestria ' + m.nome : '');
+    return maiuscula([a.danoDuasMaosCurto ? 'duas mãos ' + a.danoDuasMaosCurto : '', a.alcance ? (a.arremesso ? 'arremesso ' : 'alcance ') + a.alcance : '',
+      a.ataquesPorAcao ? a.ataquesPorAcao + ' ataques por ação' : '', a.critico ? 'crítico com ' + a.critico : '', m ? 'maestria ' + m.nome : ''].filter(Boolean).join(' · '));
+  }
+  function linhaAtaque(item, titulo, resumo, ataque, dano, marca) {
+    return '<li><button type="button" class="item atq" data-acao="item" data-id="' + esc(item) + '"><span class="corpo"><span class="titulo">' + esc(titulo) + marcaDoLivro(marca) +
+      '</span>' + (resumo ? '<span class="resumo quebra">' + esc(resumo) + '</span>' : '') + '</span>' +
+      '<span class="par"><small>Ataque</small><b>' + esc(R.fmtMod(ataque)) + '</b></span><span class="par dano"><small>Dano</small><b>' + esc(dano || '—') + '</b></span>' +
+      '<span class="seta" aria-hidden="true">›</span></button></li>';
   }
 
   // Botão "Gastar N" de uma linha, de um recurso ou de uma magia que custa pontos de outro recurso (Pontos de Foco,
@@ -16748,9 +16792,12 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     return '<button type="button" class="' + classe + '" data-acao="usar" data-id="' + r.id + '" data-delta="-1"' + (r.gastos ? '' : ' disabled') + ' aria-label="Somar um: ' + esc(r.nome) + '">Somar</button>' +
       '<button type="button" class="' + classe + '" data-acao="usar" data-id="' + r.id + '" data-delta="1"' + (r.livres ? '' : ' disabled') + ' aria-label="Gastar um: ' + esc(r.nome) + '">Gastar</button>';
   }
+  // Contador "1 de 2" em todo o app (auditoria de UX, etapa 4, OK do Francisco em 2026-12-09): "1/2" fica só para ND,
+  // e PV segue "atual/máximo"
+  function deTotal(livres, max) { return livres + ' de ' + max; }
   // Recurso com contador (Recuperar Fôlego, Canalizar Divindade…): os usos livres em destaque e o botão Usar.
   function linhaRecurso(r) {
-    var valor = r.tipo === 'valores' ? r.valores.map(function (v) { return v || '—'; }).join(' · ') : r.livres + '/' + r.max;
+    var valor = r.tipo === 'valores' ? r.valores.map(function (v) { return v || '—'; }).join(' · ') : deTotal(r.livres, r.max);
     return '<li class="com-botoes"><button type="button" class="item" data-acao="item" data-id="recurso:' + r.id + '"><span class="corpo"><span class="titulo">' + esc(r.nome) + marcaDoLivro(r.marca) +
       '</span><span class="resumo quebra">' + esc(r.resumo) + '</span></span><span class="valor">' + esc(valor) + '</span></button>' +
       (r.tipo === 'usos' ? '<button type="button" class="mini" data-acao="usar" data-id="' + r.id + '" data-delta="1"' + (r.livres ? '' : ' disabled') + ' aria-label="Usar ' + esc(r.nome) + '">Usar</button>' :
@@ -16808,7 +16855,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     var estado = f.semimorte ? 'semimorte' : f.ativa ? 'na forma' : 'forma normal';
     return '<section class="cartao" id="cartao-forma-lobisomem"><h2>' + esc(f.nome) + ' <span class="estado' + (f.semimorte ? ' falta' : '') + '" id="forma-estado">' + estado + '</span></h2>' +
       '<div class="numeros">' + caixa('PV da forma', f.pv.atuais + '/' + f.pv.max) + caixa('CA na forma', f.ca.total) +
-      caixa('Dados de Vida', dv.livres + '/' + dv.total, 'd' + dv.dado + ' · ' + R.fmtMod(dv.mod)) + caixa('Deslocamento', R.fmtMetros(f.deslocamento)) + '</div>' +
+      caixa('Dados de Vida', deTotal(dv.livres, dv.total), 'd' + dv.dado + ' · ' + R.fmtMod(dv.mod)) + caixa('Deslocamento', R.fmtMetros(f.deslocamento)) + '</div>' +
       (f.semimorte ? '<p class="alerta" id="forma-semimorte">Semimorte: a forma não está disponível. Para voltar, gaste ' + v.custo + ' Dados de Vida da forma num Descanso Longo' +
         (v.descansou ? ' (Descanso Longo feito: toque em "Voltar da semimorte").' : ' (faça o Descanso Longo antes).') + '</p>' : '') +
       '<div class="botoes">' + (f.semimorte ? '<button type="button" class="botao principal" data-acao="forma-voltar">Voltar da semimorte</button>' :
@@ -16843,28 +16890,28 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
       (e.concentracao ? '<p class="alerta" id="estado-resumo">' + esc('Concentração em ' + e.concentracao.nome) + ' (Encerrar: aba Magias)</p>' : '') +
       g.avisosAtaque.map(function (x) { return '<p class="nota">' + esc(x) + '</p>'; }).join('') +
       '<ul class="lista">' +
-      d.ataques.map(function (a) { return linhaItem('arma:' + a.indice, a.nome, resumoAtaque(a), a.danoCurto, true, a.naForma ? 'na forma' : ''); }).join('') +
-      linhaItem('ataque-desarmado', nomeDesarmado(ad), 'Ataque ' + R.fmtMod(ad.ataque) + ' · ou imobilizar, ou empurrar', ad.danoCurto, true) +
+      d.ataques.map(function (a) { return linhaAtaque('arma:' + a.indice, a.nome, resumoAtaque(a), a.ataque, a.danoCurto, a.naForma ? 'na forma' : ''); }).join('') +
+      linhaAtaque('ataque-desarmado', nomeDesarmado(ad), 'Ou imobilizar, ou empurrar', ad.ataque, ad.danoColuna) +
       d.danosExtras.map(function (x) { return linhaItem('extra:' + x.id, x.nome, x.resumo, '+' + x.dano, true); }).join('') +
       '</ul>' + (d.ataques.length ? '' : '<p class="nota">Equipe as armas no bloco Equipamento da tela Personagem: cada uma vira uma linha aqui.</p>') +
-      '<p class="nota">À direita, o dano de cada ataque. Toque na linha para ver o tipo de dano e a conta.' +
+      '<p class="nota">À direita, o bônus de ataque e o dano. Toque na linha para ver o tipo de dano e a conta.' +
       (g.conhecidas.length ? ' As magias, com o dano de cada uma, ficam na aba Magias.' : '') + '</p></section>' +
       // Título com o número de ações do turno (pedido do Francisco, 2026-10-09): 1 (o marcador da Celeridade saiu na
       // U1). O Surto de Ação é recurso gasto no turno em que é usado e não muda o título (correção dele no teste da S4).
-      '<section class="cartao"><h2>Ações (' + at.total + ')</h2>' +
+      '<section class="cartao"><h2>Ações (' + at.total + ' por turno)</h2>' +
       (at.recurso ? '<p class="nota" id="acoes-por-turno">' + esc(at.recurso) + (at.usosLivres ? ': mais uma ação só no turno em que você usar (' + at.usosLivres + (at.usosLivres === 1 ? ' uso livre' : ' usos livres') + ').' :
         ' gasto: volta no Descanso Curto ou Longo.') + '</p>' : '') +
       '<ul class="lista">' +
       linhaItem('acoes-disponiveis', 'Ações disponíveis', 'Atacar, Correr, Esquivar e as outras ' + (R.ACOES.length - 3) + ' ações que todo personagem tem', '', true) +
       linhasDaClasse(d, 'acao') + '</ul></section>' +
       '<section class="cartao"><h2>Ações Bônus</h2><ul class="lista">' +
-      (lamina ? linhaItem('arma:-1', 'Lâmina Psíquica: segundo ataque', 'Ataque ' + R.fmtMod(lamina.ataque) + ' · depois de atacar com a lâmina na ação Atacar', lamina.danoBonusCurto, true) : '') +
+      (lamina ? linhaAtaque('arma:-1', 'Lâmina Psíquica: segundo ataque', 'Depois de atacar com a lâmina na ação Atacar', lamina.ataque, lamina.danoBonusCurto) : '') +
       d.ataquesAdicionais.map(function (a) {
-        return linhaItem('arma:' + a.indice, 'Ataque adicional: ' + a.nome, 'Ataque ' + R.fmtMod(a.ataque) + ' · depois de atacar com outra arma Leve', a.danoAdicionalCurto, true);
+        return linhaAtaque('arma:' + a.indice, 'Ataque adicional: ' + a.nome, 'Depois de atacar com outra arma Leve', a.ataque, a.danoAdicionalCurto);
       }).join('') +
       (p.equipamento.pocoes ? linhaItem('pv', 'Beber Poção de Cura', 'Restaura 2d4 + 2 PV · ' + p.equipamento.pocoes + (p.equipamento.pocoes === 1 ? ' frasco' : ' frascos'), '') : '') +
       linhasDaClasse(d, 'bonus') + '</ul>' +
-      '<p class="nota">Ação Bônus só existe quando uma característica, magia ou regra concede uma. No máximo uma por turno (p. 15).</p></section>' +
+      recolhido('como-bonus', 'Como funciona', '<p class="nota">Ação Bônus só existe quando uma característica, magia ou regra concede uma. No máximo uma por turno (p. 15).</p>') + '</section>' +
       '<section class="cartao"><h2>Reações</h2><ul class="lista">' +
       linhaItem('ataque-de-oportunidade', 'Ataque de Oportunidade', 'Quando uma criatura que você vê sai do seu alcance', '') + linhasDaClasse(d, 'reacao') + '</ul></section>' +
       '<section class="cartao"><h2>Outros</h2><ul class="lista">' +
@@ -16874,12 +16921,12 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
       '<button type="button" class="mini" data-acao="inspiracao" aria-pressed="' + e.inspiracao + '">' + (e.inspiracao ? 'Tenho' : 'Não tenho') + '</button></li>' +
       livres + linhaItem('condicoes', 'Condições', 'O que cada condição faz: Caído, Imobilizado, Atordoado… Só leitura', '', true) +
       linhaItem('glossario', 'Regras do livro', 'Glossário com busca: condições, ações, propriedades e maestria de arma', '', true) + '</ul>' +
-      (livres ? '<p class="nota">Os recursos desta lista não gastam ação própria: entram junto de um ataque, de um teste ou quando a regra permite. Toque para ler.</p>' : '') + '</section>' +
+      (livres ? recolhido('como-outros', 'Como funciona', '<p class="nota">Os recursos desta lista não gastam ação própria: entram junto de um ataque, de um teste ou quando a regra permite. Toque para ler.</p>') : '') + '</section>' +
       '<section class="cartao"><h2>Descanso</h2>' +
-      (dv ? '<ul class="lista">' + linhaItem('dados-de-vida', 'Dados de Vida', (dv.tipos.length > 1 ? dv.texto : 'd' + dv.dado) + ' · no Descanso Curto, cada dado cura o valor jogado ' + R.fmtMod(dv.mod), dv.livres + '/' + dv.total, true) + '</ul>' : '') +
+      (dv ? '<ul class="lista">' + linhaItem('dados-de-vida', 'Dados de Vida', (dv.tipos.length > 1 ? dv.texto : 'd' + dv.dado) + ' · no Descanso Curto, cada dado cura o valor jogado ' + R.fmtMod(dv.mod), deTotal(dv.livres, dv.total), true) + '</ul>' : '') +
       '<div class="botoes"' + (dv ? ' style="margin-top:10px"' : '') + '><button type="button" class="botao" data-acao="descanso-curto">Descanso Curto</button>' +
       '<button type="button" class="botao" data-acao="descanso-longo">Descanso Longo</button></div>' +
-      '<p class="nota" style="margin-top:10px">Descanso Curto (1 hora): devolve os usos que a característica diz e deixa gastar Dados de Vida. Descanso Longo (8 horas): devolve todos os Pontos de Vida, os Dados de Vida, os espaços de magia e os usos (p. 366).</p></section>' +
+      recolhido('como-descanso', 'Como funciona', '<p class="nota">Descanso Curto (1 hora): devolve os usos que a característica diz e deixa gastar Dados de Vida. Descanso Longo (8 horas): devolve todos os Pontos de Vida, os Dados de Vida, os espaços de magia e os usos (p. 366).</p>') + '</section>' +
       '<section class="cartao"><h2>Movimento</h2><table class="tabela">' +
       '<tr><td>Deslocamento</td><td id="deslocamento-agora">' + esc(deslocamento) + '</td></tr>' +
       (d.deslocamentoEscalada ? '<tr><td>Deslocamento de Escalada</td><td>' + R.fmtMetros(d.deslocamentoEscalada) + '</td></tr>' : '') +
@@ -17052,7 +17099,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
   var RECUPERAM_ESPACOS = { 'recuperacao-arcana': 'Mago', 'recuperacao-natural': 'Druida' };
   function formRecuperacaoArcana(p, d, r) {
     var gastos = d.espacos.filter(function (e) { return e.gastos && e.circulo < M.RECUPERACAO_SEM_CIRCULO; });
-    var h = '<p class="pv-grande"><b id="recurso-livres">' + r.livres + '</b> / ' + r.max + ' <small>uso</small></p>';
+    var h = '<p class="pv-grande"><b id="recurso-livres">' + r.livres + '</b> de ' + r.max + ' <small>' + (r.max === 1 ? 'uso' : 'usos') + '</small></p>';
     if (!r.livres) {
       return h + '<p class="nota">Já usada: volta no Descanso Longo.</p><div class="botoes"><button type="button" class="botao" data-acao="usar" data-id="' + r.id + '" data-delta="-1">Devolver o uso</button></div>';
     }
@@ -17090,7 +17137,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
           (k.comEspaco ? '<p class="nota" id="magia-com-espaco">Gaste os dois: o espaço de pacto (abaixo) e o uso da invocação (acima).</p>' : '');   // 24.9, LJ4-1
       }
       if (k.livre) {
-        h += '<p class="pv-grande"><b id="magia-livres">' + k.livre.livres + '</b> / ' + k.livre.max + ' <small>sem espaço de magia</small></p>' +
+        h += '<p class="pv-grande"><b id="magia-livres">' + k.livre.livres + '</b> de ' + k.livre.max + ' <small>sem espaço de magia</small></p>' +
           '<div class="botoes"><button type="button" class="botao principal" data-acao="magia-usar" data-id="' + esc(k.chave) + '" data-delta="1"' + (k.livre.livres ? '' : ' disabled') + '>Usar</button>' +
           '<button type="button" class="botao" data-acao="magia-usar" data-id="' + esc(k.chave) + '" data-delta="-1"' + (k.livre.gastos ? '' : ' disabled') + '>Devolver</button></div>' +
           '<p class="nota" style="margin-top:10px">Volta no Descanso ' + (k.livre.recupera === 'curto' ? 'Curto ou Longo' : 'Longo') + '. Também pode ser conjurada com espaço de magia, se você tiver.</p>';
@@ -17140,7 +17187,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
         return '<label class="campo"><span>Jogada ' + (i + 1) + '</span><input type="number" inputmode="numeric" min="1" max="20" data-campo="prodigio" data-id="' + i + '" value="' + (v || '') + '" placeholder="d20" autocomplete="off"></label>';
       }).join('') + '</div>';
     } else {
-      h += '<p class="pv-grande"><b id="recurso-livres">' + r.livres + '</b> / ' + r.max + ' <small>' + (r.tipo === 'reserva' ? 'pontos' : r.max === 1 ? 'uso' : 'usos') + '</small></p>';
+      h += '<p class="pv-grande"><b id="recurso-livres">' + r.livres + '</b> de ' + r.max + ' <small>' + (r.tipo === 'reserva' ? 'pontos' : r.max === 1 ? 'uso' : 'usos') + '</small></p>';
       if (r.tipo === 'reserva') {
         h += '<label class="campo"><span>Quanto?</span><input type="number" id="recurso-valor" inputmode="numeric" min="0" max="999" placeholder="0" autocomplete="off"></label>' +
           '<div class="botoes"><button type="button" class="botao principal" data-acao="usar-quanto" data-id="' + r.id + '" data-delta="1">Gastar</button>' +
@@ -17353,7 +17400,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
       // multiclasse (p. 44; MC2-3, MC4-2): um quadro por tipo de dado, cada um com o resultado e os botões dele
       if (dv.tipos.length > 1) {
         return { titulo: 'Dados de Vida', fonte: 'Livro do Jogador 2024, p. 44 e 365–366.', html:
-          '<p class="pv-grande"><b id="dv-livres">' + dv.livres + '</b> / ' + dv.total + ' <small>' + esc(dv.texto) + '</small></p>' +
+          '<p class="pv-grande"><b id="dv-livres">' + dv.livres + '</b> de ' + dv.total + ' <small>' + esc(dv.texto) + '</small></p>' +
           '<p class="nota">Pontos de Vida: ' + d.pv.atuais + ' de ' + d.pv.max + '. Cada classe dá o dado dela; tipos diferentes ficam separados. No Descanso Curto, escolha o dado, jogue e digite o resultado: o app soma o modificador de Constituição (' +
           R.fmtMod(dv.mod) + ') e cura, no mínimo, 1 PV.</p>' + dv.tipos.map(function (t) {
             return '<h4>d' + t.dado + ': ' + t.livres + ' de ' + t.total + '</h4>' +
@@ -17363,7 +17410,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
           }).join('') + '<p class="nota" style="margin-top:10px">O Descanso Longo devolve todos os Dados de Vida.</p>' };
       }
       return { titulo: 'Dados de Vida', fonte: 'Livro do Jogador 2024, p. 365–366.', html:
-        '<p class="pv-grande"><b id="dv-livres">' + dv.livres + '</b> / ' + dv.total + ' <small>d' + dv.dado + '</small></p>' +
+        '<p class="pv-grande"><b id="dv-livres">' + dv.livres + '</b> de ' + dv.total + ' <small>d' + dv.dado + '</small></p>' +
         '<p class="nota">Pontos de Vida: ' + d.pv.atuais + ' de ' + d.pv.max + '. No Descanso Curto, jogue um d' + dv.dado + ' para cada dado gasto e digite o resultado: o app soma o modificador de Constituição (' +
         R.fmtMod(dv.mod) + ') e cura, no mínimo, 1 PV.</p>' +
         '<label class="campo"><span>Resultado do d' + dv.dado + '</span><input type="number" id="dv-valor" inputmode="numeric" min="1" max="' + dv.dado + '" placeholder="1 a ' + dv.dado + '" autocomplete="off"></label>' +
@@ -17465,15 +17512,17 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     }
     return '<span class="espacos">' + pontos + '</span>';
   }
+  // F8 (etapa 5 da auditoria de UX): "2 livres de 4"; livre cheio, gasto vazio e riscado
+  function livresDe(livres, total) { return livres + (livres === 1 ? ' livre de ' : ' livres de ') + total; }
   function espacosDoCirculo(e) {
-    return '<div class="circulo"><span class="nome">Espaços</span>' + quadrados(e.total, e.livres, e.circulo, 'espaco') + '<span class="conta">' + e.livres + ' de ' + e.total + '</span></div>';
+    return '<div class="circulo"><span class="nome">Espaços</span>' + quadrados(e.total, e.livres, e.circulo, 'espaco') + '<span class="conta">' + livresDe(e.livres, e.total) + '</span></div>';
   }
 
   // Magia de Pacto (p. 69; docs\REGRAS.md, 14.6): bloco próprio, no lugar da grade de espaços.
   function cartaoPacto(d) {
     var pc = d.magia.pacto, ast = d.recursos.filter(function (r) { return r.id === 'astucia-magica'; })[0];
     return '<section class="cartao" id="pacto"><h2>Magia de Pacto: ' + textoDoPacto(pc) + '</h2>' +
-      '<div class="circulo"><span class="nome">Espaços</span>' + quadrados(pc.total, pc.livres, pc.circulo, 'pacto') + '<span class="conta">' + pc.livres + ' de ' + pc.total + '</span></div>' +
+      '<div class="circulo"><span class="nome">Espaços</span>' + quadrados(pc.total, pc.livres, pc.circulo, 'pacto') + '<span class="conta">' + livresDe(pc.livres, pc.total) + '</span></div>' +
       (ast ? '<ul class="lista">' + linhaRecurso(ast) + '</ul>' : '') +
       '<p class="nota" style="margin-top:10px">Toda magia de Bruxo de 1º círculo ou superior é conjurada no ' + ORDINAIS[pc.circulo] +
       ' círculo. Toque num espaço para gastar; toque num espaço gasto para devolver. Voltam no Descanso Curto e no Longo (p. ' + pc.pagina + ').</p>' +
@@ -17496,7 +17545,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
   function cartaoAdeptoMetamagico(d) {
     var t = d.metamagiaDoTalento;
     return '<section class="cartao" id="adepto-metamagico"><h2>Metamagia (' + esc(t.nome) + ')</h2><ul class="lista">' +
-      linhaItem('recurso:' + t.recurso, 'Pontos de Feitiçaria do talento', 'Só para a Metamagia; toque para gastar ou devolver', t.pontos + '/' + t.max, true) + '</ul>' +
+      linhaItem('recurso:' + t.recurso, 'Pontos de Feitiçaria do talento', 'Só para a Metamagia; toque para gastar ou devolver', deTotal(t.pontos, t.max), true) + '</ul>' +
       metamagiaDoTalento(d) + '<p class="fonte">' + esc(t.citacao) + '. Os pontos voltam no Descanso Longo.</p></section>';
   }
 
@@ -17507,7 +17556,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     var meta = d.escolhasClasse.filter(function (e) { return e.base === 'metamagia'; })[0], cheio = f.pontos >= f.max;
     var livres = d.espacos.filter(function (e) { return e.livres; });
     var h = '<section class="cartao" id="feiticaria"><h2>Pontos de Feitiçaria</h2><ul class="lista">' +
-      linhaItem('recurso:pontos-de-feiticaria', 'Pontos de Feitiçaria', 'Toque para gastar ou devolver', f.pontos + '/' + f.max, true) + (rest ? linhaRecurso(rest) : '') + '</ul>';
+      linhaItem('recurso:pontos-de-feiticaria', 'Pontos de Feitiçaria', 'Toque para gastar ou devolver', deTotal(f.pontos, f.max), true) + (rest ? linhaRecurso(rest) : '') + '</ul>';
     var fonte = '<h3>Criar espaço de magia com pontos</h3><div class="botoes">' + f.criar.map(function (o) {
         return '<button type="button" class="botao" data-acao="criar-espaco" data-id="' + o.circulo + '"' + (o.pode ? '' : ' disabled') + '>' + ORDINAIS[o.circulo] + ' círculo (' + o.custo + ' pontos)</button>';
       }).join('') + '</div>' +
@@ -17627,7 +17676,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
 
     var ra = d.recursos.filter(function (r) { return RECUPERAM_ESPACOS[r.id]; })[0];
     return h + '<section class="cartao"><h2>Recuperar</h2>' +
-      (ra ? '<ul class="lista">' + linhaItem('recurso:' + ra.id, ra.nome, ra.resumo, ra.livres + '/' + ra.max, true) + '</ul>' : '') +
+      (ra ? '<ul class="lista">' + linhaItem('recurso:' + ra.id, ra.nome, ra.resumo, deTotal(ra.livres, ra.max), true) + '</ul>' : '') +
       '<div class="botoes"' + (ra ? ' style="margin-top:10px"' : '') + '>' + (g.pacto ? '<button type="button" class="botao" data-acao="descanso-curto">Descanso Curto</button>' : '') +
       '<button type="button" class="botao" data-acao="descanso-longo">Descanso Longo</button></div>' +
       // na multiclasse, o nível da classe dona (MC4-4); com duas fontes de Conjuração, a tabela Conjurador Multiclasse
@@ -17686,7 +17735,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
   function cartaoFormaSelvagem(d, g) {
     var fs = d.monstros.formaSelvagem, cheia = g.escolhidas >= g.max;
     return '<section class="cartao" id="grupo-forma-selvagem"><h2>' + esc(g.titulo) + ' <span class="estado" id="formas-conta">' + g.escolhidas + ' de ' + g.max + ' formas</span></h2>' +
-      '<div class="numeros">' + caixa('ND máximo', fs.nd) + (fs.usos ? caixa('Usos', fs.usos.livres + '/' + fs.usos.max) : '') + caixa('PV temporários', fs.pvTemporarios) + caixa('Duração', fs.horas + ' h') + '</div>' +
+      '<div class="numeros">' + caixa('ND máximo', fs.nd) + (fs.usos ? caixa('Usos', deTotal(fs.usos.livres, fs.usos.max)) : '') + caixa('PV temporários', fs.pvTemporarios) + caixa('Duração', fs.horas + ' h') + '</div>' +
       '<p class="nota">' + (fs.voo ? 'Pode assumir forma com Deslocamento de Voo.' : 'Ainda sem forma com Deslocamento de Voo.') +
       (fs.ca === null ? '' : ' Círculo da Lua: CA ' + fs.ca + ' na forma, quando passa a da Fera.') + ' O uso é gasto na aba Ações.</p>' +
       (fs.aviso ? '<p class="alerta">' + esc(fs.aviso) + '</p>' : '') + '<h4>Formas conhecidas</h4>' +
@@ -17764,7 +17813,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     var estado = f.semimorte ? 'semimorte' : f.ativa ? 'na forma' : '';
     return '<section class="cartao" id="grupo-forma-de-lobisomem"><h2>' + esc(g.titulo) + marcaDoLivro(g.marca) + (estado ? ' <span class="estado' + (f.semimorte ? ' falta' : '') + '">' + estado + '</span>' : '') + '</h2>' +
       '<p class="nota">' + esc(f.tipo + ' ' + f.tamanho + (f.subtipo ? ' (' + f.subtipo + ')' : '')) + '. Atributos da forma: os do texto mais os 2 pontos de cada Aumento no Valor de Atributo, escolhidos na tela Personagem.</p>' +
-      '<div class="numeros">' + caixa('CA', f.ca.total) + caixa('PV', f.pv.atuais + '/' + f.pv.max) + caixa('Dados de Vida', f.dadosVida.livres + '/' + f.dadosVida.total, 'd' + f.dadosVida.dado) +
+      '<div class="numeros">' + caixa('CA', f.ca.total) + caixa('PV', f.pv.atuais + '/' + f.pv.max) + caixa('Dados de Vida', deTotal(f.dadosVida.livres, f.dadosVida.total), 'd' + f.dadosVida.dado) +
       caixa('Deslocamento', R.fmtMetros(f.deslocamento)) + '</div>' +
       '<div class="numeros tres" id="forma-atributos">' + R.ATRIBUTOS.map(function (a) {
         return caixa(a.abrev, f.atributos[a.id].valor, mod(f.mods[a.id]) + ' · SG ' + mod(f.salvaguardas[a.id]));
@@ -17786,7 +17835,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
   function cartaoTransformacaoEmLobo(d, g) {
     var t = d.monstros.transformacaoEmLobo;
     return '<section class="cartao" id="grupo-transformacao-em-lobo"><h2>' + esc(g.titulo) + marcaDoLivro(g.marca) + '</h2>' +
-      '<div class="numeros">' + (t.usos ? caixa('Usos', t.usos.livres + '/' + t.usos.max) : '') + caixa('Duração', t.horas + ' h') + '</div>' +
+      '<div class="numeros">' + (t.usos ? caixa('Usos', deTotal(t.usos.livres, t.usos.max)) : '') + caixa('Duração', t.horas + ' h') + '</div>' +
       '<p class="nota">Como a magia ' + esc(t.magia ? t.magia.nome + ' (p. ' + t.magia.pagina + ')' : '') + ', só para estas duas formas; você mantém Inteligência, Sabedoria e Carisma. O uso é gasto na aba Ações.</p>' +
       t.notas.map(function (n) { return '<p class="nota recuo">' + esc(n) + '</p>'; }).join('') +
       listaDeCriaturas(g.fichas, 'lobo') + '<p class="fonte">' + esc(g.fonte + '. ' + g.aviso + '.') + '</p></section>';
@@ -18257,7 +18306,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
       (resumo ? (mudando ? telaMudar(p, d) : telaResumo(p, d)) :
       { personagem: telaPersonagem, acoes: telaAcoes, magias: telaMagias, monstros: telaMonstros, ficha: telaFicha, lan: telaLan }[rota.aba](p, d));
     var rp = el('rodape');
-    rp.innerHTML = gt && !travada ? rodapeDoGuia(gt, p, d) : resumo && mudando ? rodapeDoMudar() : '';
+    rp.innerHTML = gt && !travada ? (naEntrada(p, d, gt) ? '' : rodapeDoGuia(gt, p, d)) : resumo && mudando ? rodapeDoMudar() : '';
     rp.hidden = !rp.innerHTML;
     document.body.classList.toggle('com-rodape', !rp.hidden);
     if (!travada && rota.aba === 'ficha' && rota.item !== 'mestre') desenharFolha(d);
@@ -18332,6 +18381,13 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     // ----- formulário guiado (REGRAS 30; protótipo da G2) -----
     'guia-proximo': function () { andarNoGuia(1); },
     'guia-voltar': function () { andarNoGuia(-1); },
+    // F12: da entrada para a pergunta do nome, com o cursor no campo
+    'guia-criar': function () {
+      entradaFeita[atual().id] = true;
+      desenhar();
+      var c = document.querySelector('[data-campo="guia-nome"]');
+      if (c) c.focus();
+    },
     // barra de passos e "Mudar" do sem saída: a pergunta de fora da lista (modo completar) entra nela
     'guia-ir': function (b) { if (!guiaTela) return; guiaTela.ids[b.getAttribute('data-id')] = true; guiaTela.passo = b.getAttribute('data-id'); desenhar(); },
     'guia-continuar': function () { if (guiaDesenhado) guiaTela.passo = guiaDesenhado.lista[guiaDesenhado.alcance].id; irAba('personagem'); },

@@ -26,7 +26,7 @@
 })();</script>
 <!-- publicacao-web: fim -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#964f4c">
+<meta name="theme-color" content="#060a1c">
 <title>Ficha D&amp;D</title>
 <style>
 /* Fontes embutidas (gerado por _plataforma-hvac\codigo\ferramentas\gera_fontes.py; não editar à mão).
@@ -159,6 +159,7 @@
   --destaque: #964f4c;   /* marsala, RGB 150 79 76 (pedido do Francisco, 2026-10-09) */
   --sobre-destaque: #ffffff;
   --cursor: #964f4c; --alarme: #964f4c; --sobre-alarme: #ffffff;   /* 0.23.0: tokens do retrô com os valores do clássico */
+  --barra-celular: #964f4c;   /* 0.24.1: faixas do celular (meta theme-color, posta pelo app.js); no clássico, marsala nos dois temas */
   --marca: #f1e9e8;      /* fundo suave de "feito", proficiente e modificador: marsala bem clareado */
   --sombra: none;
   --raio: 3px;
@@ -219,7 +220,8 @@
   --pv: #1b6d2f;
   --alarme: #b3261e;
   --sobre-alarme: #ffffff;
-  --cursor: #8a4f00;     /* cursor ▶ e aba aberta */
+  --cursor: #1f3d9e;     /* cursor ▶ e aba aberta; 0.24.1: o azul do destaque (era #8a4f00, pedido do Francisco) */
+  --barra-celular: #1f3d9e;   /* 0.24.1: faixas do celular no azul do destaque (pedido do Francisco) */
   --janela-fundo: linear-gradient(180deg, #f3f6fe, #dfe6f7);
   --sombra: none;
   --raio: 0px;
@@ -250,6 +252,7 @@
     --alarme: #ff958a;
     --sobre-alarme: #1a0503;
     --cursor: #ffd45a;
+    --barra-celular: #060a1c;   /* 0.24.1: faixas do celular no fundo azul-noite */
     --janela-fundo: linear-gradient(180deg, #1d3d98, #0e1e58);
     --sombra: none;
     color-scheme: dark;
@@ -272,6 +275,7 @@
   --alarme: #ff958a;
   --sobre-alarme: #1a0503;
   --cursor: #ffd45a;
+  --barra-celular: #060a1c;
   --janela-fundo: linear-gradient(180deg, #1d3d98, #0e1e58);
   --sombra: none;
   color-scheme: dark;
@@ -952,7 +956,7 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
 // A versão é gravada pelo build.ps1, a partir de VERSAO.txt.
 (function (F) {
   'use strict';
-  F.versao = '0.24.0';
+  F.versao = '0.24.2';
 })(window.Ficha = window.Ficha || {});
 </script>
 <script>
@@ -16543,7 +16547,20 @@ body.com-rodape #aviso { bottom: calc(136px + env(safe-area-inset-bottom)); }
     document.documentElement.setAttribute('data-tema', pref.tema);
     document.documentElement.setAttribute('data-visual', pref.visual);   // R0-11: retrô ou clássico
     F.pixel = pref.visual === 'retro';   // R0-12: imagens de criatura pixeladas só no retrô
+    pintarBarraDoCelular();
   }
+  // 0.24.1: as faixas do celular (barra de status e de navegação) seguem o visual e o tema: a cor vem do token
+  // --barra-celular do app.css (clássico marsala; retrô claro azul do destaque; retrô escuro azul-noite)
+  function pintarBarraDoCelular() {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var cor = getComputedStyle(document.documentElement).getPropertyValue('--barra-celular').trim();
+    if (meta && cor) meta.setAttribute('content', cor);
+  }
+  try {   // tema "automático": o celular troca claro/escuro com o app aberto
+    var temaDoCelular = window.matchMedia('(prefers-color-scheme: dark)');
+    if (temaDoCelular.addEventListener) temaDoCelular.addEventListener('change', pintarBarraDoCelular);
+    else if (temaDoCelular.addListener) temaDoCelular.addListener(pintarBarraDoCelular);
+  } catch (x) { /* navegador sem matchMedia: fica a cor da abertura */ }
   aplicarPreferencias();
   var rota = { aba: '', item: '' };
   var ultimaAba = 'acoes';   // E1: "‹ Voltar ao jogo" volta à aba de onde a engrenagem foi tocada
